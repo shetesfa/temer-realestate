@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery & 360° Virtual Tour | TEMER Real Estate</title>
-  <meta name="description" content="Explore photos, on-site architectural videos, and interactive 360-degree virtual views of TEMER Real Estate developments in Addis Ababa, Ethiopia.">
+  <title>Gallery | TEMER Real Estate</title>
+  <meta name="description" content="Explore photos and on-site architectural videos of TEMER Real Estate developments in Addis Ababa, Ethiopia.">
+  <link rel="canonical" href="https://temerrealestete.com.et/pages/gallery.html">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -30,7 +31,6 @@
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link">Home</a></li>
           <li><a href="properties.html" class="nav-link">Properties</a></li>
-          <li><a href="3d-explorer.html" class="nav-link"><i class="fa-solid fa-cube text-gold"></i> 3D Explorer</a></li>
           <li><a href="projects.html" class="nav-link">Projects</a></li>
           <li><a href="locations.html" class="nav-link">Locations</a></li>
           <li><a href="diaspora.html" class="nav-link">Diaspora</a></li>
@@ -62,42 +62,14 @@
     <div class="container text-center">
       <div class="badge-tag">Visual Showcase</div>
       <h1 style="font-size:clamp(2.4rem, 4.5vw, 3.6rem); margin-bottom: 16px;">
-        Media Gallery & 360° Experience
+        Media Gallery
       </h1>
       <p style="max-width: 720px; margin: 0 auto; font-size: 1.1rem;">
-        Authentic photography, on-site construction video stories, and interactive 360-degree panoramic interior viewing.
+        Authentic photography and on-site construction video stories from our developments in Addis Ababa.
       </p>
     </div>
   </section>
 
-  <!-- Interactive 360-Degree Panorama Section -->
-  <section class="section section-alt" id="panorama-section">
-    <div class="container">
-      <div class="section-header">
-        <div class="badge-tag">360° Spherical Viewer</div>
-        <h2>Interactive 360° Panoramic Experience</h2>
-        <p>Drag with your mouse or finger to look around in a full 360-degree perspective.</p>
-      </div>
-
-      <div class="canvas-container-wrapper" id="panorama-viewer-container" style="height: 520px; border-color: var(--gold-border);">
-        <canvas id="panorama-canvas" style="width:100%; height:100%; display:block;"></canvas>
-
-        <!-- 360 HUD Controls -->
-        <div class="canvas-hud-controls">
-          <button class="hud-btn active" id="pano-btn-autopan">
-            <i class="fa-solid fa-arrows-rotate"></i> Auto-Pan
-          </button>
-          <button class="hud-btn" id="pano-btn-fullscreen">
-            <i class="fa-solid fa-expand"></i> Fullscreen
-          </button>
-        </div>
-
-        <div class="canvas-hint-drag">
-          <i class="fa-solid fa-arrows-up-down-left-right"></i> Drag to Look Around · Scroll to Zoom
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Video Gallery Showcase -->
   <section class="section section-dark" id="video-showcase">
@@ -183,7 +155,6 @@
           <h4>Explore</h4>
           <div class="footer-links">
             <a href="properties.html">Properties</a>
-            <a href="3d-explorer.html">3D Property Explorer</a>
             <a href="projects.html">Projects</a>
             <a href="locations.html">Locations</a>
           </div>
@@ -217,23 +188,13 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Three.js CDN for 360 Panorama -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Components -->
   <script src="../js/main.js"></script>
-  <script src="../js/panorama-viewer.js"></script>
   <script src="../js/video-gallery.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Initialize 360 Panorama
-      if (window.initPanoramaViewer) {
-        window.initPanoramaViewer({
-          containerId: 'panorama-viewer-container',
-          canvasId: 'panorama-canvas'
-        });
-      }
 
       // Initialize Video Gallery
       if (window.initVideoGallery) {

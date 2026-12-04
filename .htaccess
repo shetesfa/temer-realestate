@@ -2,3 +2,6 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.temerrealestete\.com\.et$ [NC]
 RewriteRule ^(.*)$ https://temerrealestete.com.et/$1 [R=301,L]
+
+# Removed 3D Explorer page (Dec 2026) - send visitors to the gallery
+RewriteRule ^pages/3d-explorer\.html$ https://temerrealestete.com.et/pages/gallery.html [R=301,L]
