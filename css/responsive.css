@@ -4,6 +4,81 @@
    ========================================================================== */
 
 /* Large Tablets & Small Laptops (max-width: 1024px) */
+@media (max-width: 1280px) {
+  /* Header is too crowded on laptop widths: the Book Consultation
+     button duplicates the contact CTA, so hide it and keep the
+     phone number + full nav on one line. */
+  .header-actions .btn {
+    display: none;
+  }
+}
+
+/* Tablet widths (769-1024px): the full 10-link header does not fit, so
+   use the same slide-in hamburger menu as phones (the JS toggle is
+   width-independent). Without this the logo collides with "Home" and
+   the phone button is cut off at the right edge. */
+@media (max-width: 1024px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    gap: 20px;
+    transform: translateX(100%);
+    transition: transform var(--transition-medium);
+    overflow-y: auto;
+    z-index: 999;
+    border-top: 1px solid var(--border);
+  }
+
+  .main-nav.open {
+    transform: translateX(0);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 12px 16px;
+    width: 100%;
+    color: var(--foreground) !important;
+    border-radius: var(--radius-md);
+    background: transparent;
+    transition: all var(--transition-fast);
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--accent);
+    color: var(--accent-foreground) !important;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .header-actions {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   :root {
     --header-height: 74px;
