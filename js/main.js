@@ -504,3 +504,17 @@ function initContactForms() {
     });
   });
 }
+
+/* --------------------------------------------------------------------------
+   Phone bottom bar: Call / WhatsApp / Telegram
+   -------------------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const bar = document.createElement('nav');
+  bar.className = 'mobile-action-bar';
+  bar.setAttribute('aria-label', 'Quick contact');
+  bar.innerHTML = `
+    <a class="call" href="tel:+251941246658"><i class="fa-solid fa-phone"></i> ደውሉ</a>
+    <a class="wa" href="https://wa.me/251941246658" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+    <a class="tg" href="https://t.me/Nati2378" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a>`;
+  document.body.appendChild(bar);
+});

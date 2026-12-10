@@ -1,0 +1,160 @@
+/* ==========================================================================
+   TEMER - Modern + mobile fixes. Loaded LAST, so it overrides the other files.
+   To undo everything, remove the <link ... modern.css> line from the pages.
+   ========================================================================== */
+:root{
+  --font-serif:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif;
+  --font-sans:'Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif;
+}
+html,body{overflow-x:clip}
+h1,h2,h3,h4{letter-spacing:-.025em;overflow-wrap:break-word}
+[id]{scroll-margin-top:var(--header-height)}
+
+/* Cards */
+.property-card,.project-card,.feature-card,.video-card,.testimonial-card,.search-filter-card{border-radius:20px}
+.property-card,.project-card{box-shadow:0 8px 28px rgba(16,24,40,.07)}
+
+/* Search bar: the old column rule was invalid CSS, so fields stacked full width on desktop */
+.search-filter-grid{grid-template-columns:2fr 1fr 1fr 1fr auto}
+
+/* Price and payment plan boxes */
+.properties-grid.price-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.properties-grid.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.price-grid [style*="gold-primary"],.plan-grid [style*="gold-primary"]{color:var(--primary)!important}
+
+/* Phone bottom bar (hidden on large screens) */
+.mobile-action-bar{display:none}
+
+/* Grids and buttons must never be wider than the screen */
+.properties-grid>*,.video-grid>*,.testimonials-grid>*,.advantages-grid>*,
+.contact-grid>*,.diaspora-grid>*,.intro-grid>*,.footer-top-grid>*,
+.search-filter-grid>*,.project-detail-grid>*{min-width:0}
+.filter-select,.filter-input{min-width:0}
+
+@media (max-width:1280px){
+  .search-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .search-filter-grid .search-input-group{grid-column:1/-1}
+  .search-filter-grid>div:last-child{grid-column:auto}
+}
+
+/* ---------- Tablet and phone menu ---------- */
+@media (max-width:1024px){
+  /* blur on the header trapped the fixed menu inside it and caused side scrolling */
+  .site-header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+  .main-nav{height:calc(100vh - var(--header-height));height:calc(100dvh - var(--header-height));visibility:hidden;
+    transition:transform .25s ease,visibility .25s;padding-bottom:40px;background:#fff;gap:12px}
+  .main-nav.open{visibility:visible}
+  .nav-list{gap:2px}
+  .main-nav .mobile-nav-cta{display:block!important;width:100%}
+  .nav-toggle{width:44px;height:44px;padding:10px 8px;flex-shrink:0}
+  .site-header:has(.nav-toggle.open){background:#fff}
+  .site-header:has(.nav-toggle.open) .logo-title{color:var(--foreground)}
+  .site-header:has(.nav-toggle.open) .nav-toggle span{background:var(--foreground)}
+  .nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+}
+
+@media (min-width:769px) and (max-width:1100px){
+  .properties-grid.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- Phones ---------- */
+@media (max-width:768px){
+  .container{padding-left:16px;padding-right:16px}
+  .section{padding:44px 0}
+  .section-header{margin-bottom:24px}
+  .section-header h2{font-size:1.65rem}
+  .section-header p,p{font-size:.96rem}
+  h1{font-size:1.9rem}
+  .reveal-fade-up{opacity:1;transform:none}
+  .btn{white-space:normal;text-align:center;min-height:46px;max-width:100%}
+  .brand-logo-img{width:42px;height:42px}
+  .logo-title{font-size:1.02rem}
+
+  /* iPhone zooms the page when an input is under 16px */
+  input,select,textarea,.filter-input,.filter-select,.form-control{font-size:16px!important}
+
+  /* Hero */
+  .hero-section{min-height:0;padding:96px 0 76px}
+  .hero-content{margin-top:0}
+  .hero-trust-badge{font-size:.74rem;padding:6px 14px;margin-bottom:16px}
+  .hero-title{font-size:2rem}
+  .hero-tagline{font-size:.98rem;margin-bottom:22px}
+  .hero-buttons{flex-direction:column;width:100%;gap:10px}
+  .hero-buttons .btn{width:100%;padding:12px 18px}
+  .hero-buttons a[href*="t.me"],.hero-reassurance,.hero-trust-stats{display:none}
+
+  /* Search */
+  .search-filter-section{margin-top:-44px;padding:0 0 12px}
+  .search-filter-card{padding:16px}
+  .search-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .search-filter-grid .search-input-group{grid-column:1/-1}
+  .filter-label{font-size:.68rem}
+  .search-filter-card>div:last-child{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  .search-filter-card>div:last-child>*{flex:0 0 auto}
+  .quick-tag-btn{padding:9px 14px}
+
+  /* Long lists become swipe rows */
+  #featured-properties .properties-grid,#projects-section .properties-grid,
+  .testimonials-grid,#video-grid-container.video-grid{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 -16px;padding:4px 16px 20px;scroll-padding:0 16px;align-items:stretch}
+  #featured-properties .properties-grid>*,#projects-section .properties-grid>*,
+  .testimonials-grid>*,#video-grid-container.video-grid>*{flex:0 0 84%;scroll-snap-align:start}
+  #featured-properties .properties-grid>[style*="1 / -1"]{flex-basis:100%}
+
+  /* Two small boxes per row */
+  .properties-grid.price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .price-grid .project-body{padding:18px 8px!important}
+  .price-grid .project-title{font-size:.9rem}
+  .price-grid [style*="gold-primary"]{font-size:1.15rem!important}
+  .properties-grid.plan-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .plan-grid .project-body{padding:18px 16px!important}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stat-number{font-size:1.8rem}
+  .advantages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .advantages-grid .feature-card{padding:16px 12px}
+  .advantages-grid h3{font-size:.9rem}
+  .advantages-grid p{display:none}
+
+  /* Footer */
+  .footer-top-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .footer-top-grid>:first-child,.footer-top-grid>:last-child{grid-column:1/-1}
+  .footer-top-grid li a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+
+  /* Layouts written inline inside the HTML */
+  [style*="1.3fr 0.7fr"],[style*="1fr 1.1fr"],[style*="1.1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+  [style*="repeat(4, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  [style*="minmax(320px"]{grid-template-columns:minmax(0,1fr)!important}
+  [style*="height:480px"],[style*="height: 480px"]{height:260px!important}
+  [style*="80px 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+
+  /* Bottom bar replaces the floating bubble */
+  .floating-contact-widget{display:none}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .mobile-action-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:998;
+    background:#fff;border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(16,24,40,.08)}
+  .mobile-action-bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:12px;color:#fff;font-weight:700;font-size:.88rem}
+  .mobile-action-bar .call{background:var(--primary)}
+  .mobile-action-bar .wa{background:#128c4a}
+  .mobile-action-bar .tg{background:#0077b3}
+}
+
+/* Menu rows, label chips and price on small screens */
+@media (max-width:1024px){
+  .main-nav .nav-list,.main-nav .nav-list li{width:100%}
+  .main-nav .nav-link{display:block;width:100%;padding:13px 16px;font-size:1.05rem}
+}
+@media (max-width:768px){
+  div:has(>.badge-tag){flex-wrap:wrap}
+  .badge-tag{font-size:.7rem;padding:6px 12px;letter-spacing:.06em}
+  [style*="text-align:right"],[style*="text-align: right"]{text-align:left!important}
+}
+
+/* Grey text was hard to read on the dark page headers */
+.section-dark p[style*="--text-muted"],.section-dark div[style*="--text-muted"],
+.section-dark span[style*="--text-muted"]{color:rgba(255,255,255,.72)!important}
+main.section-dark [style*="color:var(--text-secondary)"],main.section-dark [style*="color: var(--text-secondary)"],
+main.section-dark [style*="color:var(--text-muted)"],main.section-dark [style*="color: var(--text-muted)"]{color:rgba(255,255,255,.75)!important}
+main.section-dark .form-label{color:rgba(255,255,255,.85)}
+main.section-dark [style*="color:var(--text-primary)"]{color:#fff!important;background:rgba(255,255,255,.07)!important}
