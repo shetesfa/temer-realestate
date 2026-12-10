@@ -294,3 +294,18 @@
     width: 100%;
   }
 }
+
+/* Project detail page: two columns on desktop, stacked on phones (Dec 10, 2026) */
+.project-detail-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+@media (max-width: 860px) {
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
