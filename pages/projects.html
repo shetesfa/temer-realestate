@@ -153,15 +153,15 @@
             <div class="card-media" style="height:260px;">
               <img src="${proj.image}" alt="${proj.name}" class="card-img" loading="lazy">
               <span class="card-badge-status" style="${isDelivered ? 'color:#72e0a2;' : ''}">${proj.status}</span>
-              <span class="card-badge-verified">
+              ${proj.totalUnits ? `<span class="card-badge-verified">
                 <i class="fa-solid fa-circle-check"></i> ${proj.totalUnits} Units
-              </span>
+              </span>` : ''}
             </div>
             <div class="card-body">
               <div class="card-location"><i class="fa-solid fa-location-dot"></i> ${proj.location}</div>
               <h3 class="card-title"><a href="${detailUrl}">${proj.name}</a></h3>
               <div style="font-size:0.82rem; color:var(--gold-primary); font-weight:600; margin-bottom:12px;">
-                ${proj.category} · ${proj.floors} Floors
+                ${proj.category}${proj.floors ? ` · ${proj.floors} Floors` : ''}
               </div>
               <p class="card-description">${proj.description}</p>
               

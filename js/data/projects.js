@@ -172,6 +172,66 @@ const TEMER_PROJECTS = [
       "Continuous 24/7 standby generators & high-capacity water reserves"
     ],
     description: "TEMER Premier Tower stands as an enduring symbol of TEMER Real Estate's delivery excellence in the prestigious Bole Atlas corridor. Fully handed over to satisfied homeowners."
+  },
+  {
+    id: "cmc-africa-convention-site",
+    name: "CMC Africa Convention Site",
+    location: "CMC, Addis Ababa",
+    status: "New Site",
+    category: "New Development — CMC Africa Convention",
+    image: "../assets/images/IMG_8229.JPG",
+    gallery: [
+      "../assets/images/IMG_8229.JPG",
+      "../assets/images/hero-1.jpg",
+      "../assets/images/IMG_9490.JPG"
+    ],
+    highlights: [
+      "1 bedroom: 73 & 74 m²",
+      "2 bedrooms: 112–123 m²",
+      "3 bedrooms: 125, 130 & 145 m²",
+      "Payment plans: 20/80 · 40/60 with 10% discount · 70/30 with the remaining 30% discounted"
+    ],
+    description: "Temer Properties' new site at CMC Africa Convention — your golden opportunity to become a real homeowner. 1 to 3-bedroom homes in a quality, comfortable residential village, with three flexible payment plans. Call 0941246658 for details."
+  },
+  {
+    id: "aware-site",
+    name: "Aware Site",
+    location: "Aware, Addis Ababa",
+    status: "New Site",
+    category: "New Development — Aware",
+    image: "../assets/images/IMG_7561.JPG",
+    gallery: [
+      "../assets/images/IMG_7561.JPG",
+      "../assets/images/hero-2.jpg",
+      "../assets/images/IMG_9492.JPG"
+    ],
+    highlights: [
+      "Studio: 42 & 46 m² · 1 bedroom: 68, 75 & 78 m²",
+      "2 bedrooms: 105–120 m² · 3 bedrooms: 131, 139 & 143 m²",
+      "30% down payment, then only 1% per month",
+      "Call 0941246658 for details"
+    ],
+    description: "Temer Properties' new site at Aware — studio to 3-bedroom homes in a quality, comfortable residential village. Pay 30% down and the rest at only 1% per month. Call 0941246658 for details."
+  },
+  {
+    id: "bulgaria-site",
+    name: "Bulgaria Site",
+    location: "Bulgaria, Addis Ababa",
+    status: "New Site",
+    category: "New Development — Bulgaria",
+    image: "../assets/images/IMG_7733.JPG",
+    gallery: [
+      "../assets/images/IMG_7733.JPG",
+      "../assets/images/hero-1.jpg",
+      "../assets/images/IMG_7732.JPG"
+    ],
+    highlights: [
+      "Studio: 42 & 46 m² · 1 bedroom: 68, 75 & 78 m²",
+      "2 bedrooms: 105–120 m² · 3 bedrooms: 131, 139 & 143 m²",
+      "Payment plans: 20/80 · 40/60 with 10% discount · 70/30 with the remaining 30% discounted",
+      "Call 0941246658 for details"
+    ],
+    description: "Temer Properties' new site at Bulgaria — studio to 3-bedroom homes in a quality, comfortable residential village, with three flexible payment plans. Call 0941246658 for details."
   }
 ];
 

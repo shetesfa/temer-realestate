@@ -159,7 +159,7 @@
             <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
               <span class="badge-tag">${proj.category}</span>
               <span class="badge-tag badge-green">${proj.status}</span>
-              <span class="badge-tag" style="background:rgba(255,255,255,0.06);">${proj.floors} Floors</span>
+              ${proj.floors ? `<span class="badge-tag" style="background:rgba(255,255,255,0.06);">${proj.floors} Floors</span>` : ''}
             </div>
             <h1 style="font-size:clamp(2rem, 3.5vw, 2.8rem); margin-bottom:8px;">${proj.name}</h1>
             <div style="font-size:1rem; color:var(--text-secondary);">
@@ -198,18 +198,18 @@
               <h3 style="font-size:1.3rem; margin-bottom:16px;">Project Facts</h3>
               
               <div class="unit-spec-box" style="margin-bottom:24px;">
-                <div class="unit-spec-row">
+                ${proj.totalUnits ? `<div class="unit-spec-row">
                   <span class="unit-spec-label">Total Units</span>
                   <span class="unit-spec-val">${proj.totalUnits} Units</span>
-                </div>
-                <div class="unit-spec-row">
+                </div>` : ''}
+                ${proj.floors ? `<div class="unit-spec-row">
                   <span class="unit-spec-label">Floors</span>
                   <span class="unit-spec-val">${proj.floors} Storeys</span>
-                </div>
-                <div class="unit-spec-row">
+                </div>` : ''}
+                ${proj.deliveredYear ? `<div class="unit-spec-row">
                   <span class="unit-spec-label">Delivery Timeline</span>
                   <span class="unit-spec-val" style="color:var(--gold-primary); font-weight:700;">${proj.deliveredYear}</span>
-                </div>
+                </div>` : ''}
                 <div class="unit-spec-row">
                   <span class="unit-spec-label">Status</span>
                   <span class="unit-spec-val" style="color:#2ea069;">${proj.status}</span>
