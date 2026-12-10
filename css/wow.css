@@ -1,0 +1,94 @@
+/* TEMER redesign: colours, type, new hero, payment calculator, motion */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap');
+:root{--forest:#0c2e22;--lime:#b4d943;--amber:#ffc54d;--secondary:#f2f7f0;--dark-bg:#0c2e22;
+  --font-serif:'Bricolage Grotesque','Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif}
+.footer,.site-footer{background:var(--forest)}
+.section-header .badge-tag{display:none}
+.section-header h2{font-size:clamp(1.8rem,4vw,3.1rem);color:var(--forest);font-weight:800}
+.section-dark .section-header h2{color:#fff}
+.btn-lime{background:var(--lime);color:var(--forest);font-weight:800}
+.btn-lime:hover{background:#c6e862;color:var(--forest);transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* Scroll progress line */
+.scroll-line{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(0);z-index:1100;pointer-events:none}
+
+/* Hero */
+.hero2{background:radial-gradient(90% 80% at 80% 20%,#1f6244 0,transparent 60%),var(--forest);color:#fff;padding:calc(var(--header-height) + 40px) 0 0;overflow:hidden}
+.hero2-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-bottom:104px}
+.hero2 h1{color:#fff;font-size:clamp(2.5rem,6.2vw,5.2rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin:8px 0 22px}
+.hero2-am{color:var(--lime);font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:700}
+.hero2-lead{color:rgba(255,255,255,.82);font-size:1.12rem;max-width:34em;margin-bottom:30px}
+.hero2-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero2-photo{position:relative;justify-self:end;width:100%;max-width:440px}
+.hero2-photo img{width:100%;height:min(66vh,580px);object-fit:cover;object-position:center top;border-radius:220px 220px 20px 20px}
+.hero2-photo figcaption{position:absolute;left:-28px;bottom:36px;background:#fff;color:var(--forest);border-radius:16px;padding:12px 20px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero2-photo figcaption span{display:block;font-size:.8rem}
+.hero2-photo figcaption strong{font:800 1.5rem var(--font-serif)}
+.site-strip{border-top:1px solid rgba(255,255,255,.16);padding:18px 0 68px;overflow:hidden;white-space:nowrap}
+.site-strip div{display:inline-flex;animation:strip 38s linear infinite}
+.site-strip span{padding:0 28px;font-weight:700;color:rgba(255,255,255,.7)}
+.site-strip span::after{content:"";display:inline-block;width:7px;height:7px;background:var(--lime);margin-left:56px;vertical-align:middle}
+@keyframes strip{to{transform:translateX(-50%)}}
+
+/* One entrance on load: text lifts, tower photo is built from the ground up */
+.hero2-text>*{animation:lift .8s cubic-bezier(.16,1,.3,1) both}
+.hero2-text>:nth-child(2){animation-delay:.1s}.hero2-text>:nth-child(3){animation-delay:.2s}.hero2-text>:nth-child(4){animation-delay:.3s}
+.hero2-photo img{animation:build 1.5s .2s cubic-bezier(.7,0,.2,1) both}
+.hero2-photo figcaption{animation:lift .7s 1.5s both}
+@keyframes lift{from{opacity:0;transform:translateY(24px)}}
+@keyframes build{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+/* Photos move a little on hover */
+.card-media,.project-media,.project-img-wrapper{overflow:hidden}
+.property-card img,.project-card img{transition:transform .7s ease}
+.property-card:hover img,.project-card:hover img{transform:scale(1.07)}
+
+/* Payment calculator */
+.calc{background:var(--forest);color:#fff;padding:88px 0}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:56px;align-items:center}
+.calc h2{color:#fff;font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800}
+.calc-sub{color:var(--lime);margin-bottom:24px}
+.calc fieldset{border:0;margin-bottom:20px;min-width:0}
+.calc legend{font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:11px 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;cursor:pointer;font-weight:600;transition:.2s}
+.chips input:checked+span{background:var(--lime);border-color:var(--lime);color:var(--forest)}
+.chips input:focus-visible+span{outline:3px solid var(--amber)}
+.calc-result{margin:26px 0 20px}
+.calc-result strong{display:block;font:800 clamp(2.2rem,6vw,4rem) var(--font-serif);color:var(--amber);line-height:1.1;font-variant-numeric:tabular-nums}
+.calc p.calc-sub{color:var(--lime)}
+.calc-result p{color:rgba(255,255,255,.85)}
+.calc p.calc-small{color:rgba(255,255,255,.65);font-size:.84rem;margin-top:14px;max-width:34em}
+/* The tower: floors light up to match the share paid */
+.tower{justify-self:center;width:min(100%,220px);text-align:center}
+.tower-roof{width:46%;height:20px;margin:0 auto;background:#2b6b4b;border-radius:10px 10px 0 0}
+.tower-floors{display:flex;flex-direction:column-reverse;gap:4px;background:#17483a;padding:10px;border-radius:10px 10px 0 0}
+.tower-floors i{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tower-floors b{height:11px;background:#0a241b;border-radius:2px;transition:background .3s,box-shadow .3s}
+.tower-floors i.lit b{background:var(--amber);box-shadow:0 0 10px rgba(255,197,77,.55)}
+.tower-base{height:12px;background:var(--lime);border-radius:3px}
+.tower p{margin-top:12px;color:#fff;font-weight:700}
+
+@media(max-width:860px){
+  .hero2-grid,.calc-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media(max-width:768px){
+  .hero2{padding-top:calc(var(--header-height) + 20px)}
+  .hero2-grid{padding-bottom:36px}
+  .hero2 h1{font-size:2.55rem}
+  .hero2-lead{font-size:1rem;margin-bottom:22px}
+  .hero2-actions .btn{width:100%}
+  .hero2-photo{justify-self:center;max-width:340px}
+  .hero2-photo img{height:360px}
+  .hero2-photo figcaption{left:-6px;bottom:18px}
+  .site-strip{padding-bottom:62px}
+  .calc{padding:48px 0}
+  .tower{width:150px;order:-1}
+  .tower-floors b{height:5px}
+  .tower-floors{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-strip div,.hero2-text>*,.hero2-photo img,.hero2-photo figcaption{animation:none!important}
+}
