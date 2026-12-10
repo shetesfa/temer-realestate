@@ -324,8 +324,8 @@
       if (list.length === 0) {
         container.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: var(--card, #ffffff); border-radius: var(--radius-lg, 16px); border: 1px dashed var(--border, #e2e8f0); box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
-            <div style="font-size: 2.8rem; color: var(--primary, #3a7d44); margin-bottom: 14px;">🏙️</div>
-            <h3 style="margin-bottom: 8px; font-size:1.4rem; color:var(--foreground, #1e293b);">No matching properties found</h3>
+            <div style="font-size: 2.8rem; color: var(--primary, #55701a); margin-bottom: 14px;">🏙️</div>
+            <h3 style="margin-bottom: 8px; font-size:1.4rem; color:var(--foreground, #2b3a0e);">No matching properties found</h3>
             <p style="margin-bottom: 24px; color: var(--text-muted, #64748b); max-width: 520px; margin-left:auto; margin-right:auto;">
               We couldn't find a property matching your exact filters. Try adjusting keywords (e.g. "Ayat", "Bole", "3 bed") or speak with our sales manager directly on Telegram or Phone.
             </p>

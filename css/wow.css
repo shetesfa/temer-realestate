@@ -1,20 +1,20 @@
 /* TEMER redesign: colours, type, new hero, payment calculator, motion */
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap');
-:root{--forest:#0c2e22;--lime:#b4d943;--amber:#ffc54d;--secondary:#f2f7f0;--dark-bg:#0c2e22;
+:root{--forest:#202c0a;--lime:#a9d63f;--amber:#c4ee57;--secondary:#f6faea;--dark-bg:#202c0a;
   --font-serif:'Bricolage Grotesque','Plus Jakarta Sans','Noto Sans Ethiopic',system-ui,sans-serif}
 .footer,.site-footer{background:var(--forest)}
 .section-header .badge-tag{display:none}
 .section-header h2{font-size:clamp(1.8rem,4vw,3.1rem);color:var(--forest);font-weight:800}
 .section-dark .section-header h2{color:#fff}
 .btn-lime{background:var(--lime);color:var(--forest);font-weight:800}
-.btn-lime:hover{background:#c6e862;color:var(--forest);transform:translateY(-2px)}
+.btn-lime:hover{background:#bde25f;color:var(--forest);transform:translateY(-2px)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 /* Scroll progress line */
 .scroll-line{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(0);z-index:1100;pointer-events:none}
 
 /* Hero */
-.hero2{background:radial-gradient(90% 80% at 80% 20%,#1f6244 0,transparent 60%),var(--forest);color:#fff;padding:calc(var(--header-height) + 40px) 0 0;overflow:hidden}
+.hero2{background:radial-gradient(90% 80% at 80% 20%,#597318 0,transparent 60%),var(--forest);color:#fff;padding:calc(var(--header-height) + 40px) 0 0;overflow:hidden}
 .hero2-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-bottom:104px}
 .hero2 h1{color:#fff;font-size:clamp(2.5rem,6.2vw,5.2rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin:8px 0 22px}
 .hero2-am{color:var(--lime);font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:700}
@@ -63,11 +63,11 @@
 .calc p.calc-small{color:rgba(255,255,255,.65);font-size:.84rem;margin-top:14px;max-width:34em}
 /* The tower: floors light up to match the share paid */
 .tower{justify-self:center;width:min(100%,220px);text-align:center}
-.tower-roof{width:46%;height:20px;margin:0 auto;background:#2b6b4b;border-radius:10px 10px 0 0}
-.tower-floors{display:flex;flex-direction:column-reverse;gap:4px;background:#17483a;padding:10px;border-radius:10px 10px 0 0}
+.tower-roof{width:46%;height:20px;margin:0 auto;background:#597318;border-radius:10px 10px 0 0}
+.tower-floors{display:flex;flex-direction:column-reverse;gap:4px;background:#33440f;padding:10px;border-radius:10px 10px 0 0}
 .tower-floors i{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.tower-floors b{height:11px;background:#0a241b;border-radius:2px;transition:background .3s,box-shadow .3s}
-.tower-floors i.lit b{background:var(--amber);box-shadow:0 0 10px rgba(255,197,77,.55)}
+.tower-floors b{height:11px;background:#161f06;border-radius:2px;transition:background .3s,box-shadow .3s}
+.tower-floors i.lit b{background:var(--amber);box-shadow:0 0 10px rgba(169,214,63,.55)}
 .tower-base{height:12px;background:var(--lime);border-radius:3px}
 .tower p{margin-top:12px;color:#fff;font-weight:700}
 
@@ -92,3 +92,9 @@
 @media(prefers-reduced-motion:reduce){
   .site-strip div,.hero2-text>*,.hero2-photo img,.hero2-photo figcaption{animation:none!important}
 }
+
+/* Logo colours: bright green on dark backgrounds, deep logo green on light ones */
+.section-dark,.calc,.hero2,.site-footer,.footer{--gold-primary:#a9d63f}
+.phone-badge,.btn-primary,.mobile-action-bar .call{background:linear-gradient(135deg,#65831f,#4d6617)}
+.mobile-action-bar .wa{background:#65831f}
+.mobile-action-bar .tg{background:#35470f}
