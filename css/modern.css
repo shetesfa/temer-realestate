@@ -158,3 +158,9 @@ main.section-dark [style*="color:var(--text-secondary)"],main.section-dark [styl
 main.section-dark [style*="color:var(--text-muted)"],main.section-dark [style*="color: var(--text-muted)"]{color:rgba(255,255,255,.75)!important}
 main.section-dark .form-label{color:rgba(255,255,255,.85)}
 main.section-dark [style*="color:var(--text-primary)"]{color:#fff!important;background:rgba(255,255,255,.07)!important}
+
+/* Project detail grid (also in responsive.css; duplicated here so it is never stale-cached) */
+.project-detail-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:flex-start}
+@media (max-width:860px){
+  .project-detail-grid{grid-template-columns:1fr;gap:24px}
+}
